@@ -1,0 +1,20 @@
+<div>
+  <div>
+    <%= button_to "logout", logout_path, method: :delete %>
+  </div>
+
+  <di>
+    <%= link_to 'Add expense', new_expense_path %>
+  </di>
+  <h1>Expenses: </h1>
+
+  <ul>
+    <% @expenses.each do |expense| %>
+      <li>
+        <%= link_to expense[:description], expense_path(expense[:id]) %> -
+        <%= expense[:category] %> -
+        <%= number_to_currency(expense[:amount], unit: "€") %>
+      </li>
+    <% end %>
+  </ul>
+</div>

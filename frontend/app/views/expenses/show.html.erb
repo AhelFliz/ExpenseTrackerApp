@@ -1,0 +1,9 @@
+<h1>Expense Show</h1>
+<div>
+  <h1><%= @expense[:description] %> - <span><%= number_to_currency(@expense[:amount], unit: "€") %></span></h1>
+</div>
+
+<div>
+  <%= link_to 'Back', expenses_path %> -
+  <%= link_to 'Edit', edit_expense_url(@expense['id']) %>
+</div>

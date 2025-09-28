@@ -1,0 +1,35 @@
+<%= form_with url: (@expense['id'] ? expense_path(@expense['id']) : expenses_path),
+              method: (@expense['id'] ? :patch : :post), scope: :expense, local: true do |f| %>
+
+  <div>
+    <%= f.label :description%>
+    <div>
+      <%= f.text_field :description %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :amount %>
+    <div>
+      <%= f.number_field :amount %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :date %>
+    <div>
+      <%= f.date_field :date %>
+    </div>
+  </div>
+
+  <div>
+    <%= f.label :category %>
+    <div>
+      <%= f.select :category, %i[Groceries Leisure Electronics Utilities Clothing Health Others]%>
+    </div>
+  </div>
+
+  <div>
+    <%= f.submit :submit %>
+  </div>
+<% end %>
